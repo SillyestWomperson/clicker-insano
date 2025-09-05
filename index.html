@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Super Clicker Ultimate</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1 id="main-title">🌟 Super Clicker Ultimate 🌟</h1>
+                <p data-lang="subtitle">The ultimate incremental experience!</p>
+            </div>
+
+            <div class="game-layout">
+                <div class="panel left-panel">
+                    <h2 data-lang="statsTitle">📊 Statistics</h2>
+                    <div class="stats-item">
+                        <span data-lang="statTotalClicks">Total Clicks</span
+                        ><span id="total-clicks">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statClickPower">Click Power</span
+                        ><span id="click-power">1</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statCps">Essence/sec</span
+                        ><span id="cps">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statPrestigeLevel">Prestige Level</span
+                        ><span id="prestige-level">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statAscensionTier">Ascension Tier</span
+                        ><span id="ascension-tier">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statTranscendence">Transcendence</span
+                        ><span id="transcendence">0</span>
+                    </div>
+                    <div class="stats-item">
+                        <span data-lang="statTotalMult">Total Multiplier</span
+                        ><span id="total-mult">1x</span>
+                    </div>
+                    <h2 style="margin-top: 30px">
+                        <span data-lang="achievementsTitle"
+                            >🏆 Achievements</span
+                        >
+                        (<span id="ach-count">0/0</span>)
+                    </h2>
+                    <div
+                        id="achievements-list"
+                        class="upgrade-section"
+                        style="max-height: 400px"
+                    ></div>
+                </div>
+
+                <div class="panel main-game">
+                    <div class="currency-display">
+                        💰 <span id="coins">0</span>
+                        <span data-lang="currencyCoins">Essence</span>
+                    </div>
+                    <div
+                        class="currency-display"
+                        style="font-size: 1.5em; color: #ffd700"
+                    >
+                        ⭐ <span id="prestige-points">0</span>
+                        <span data-lang="currencyPrestige">Prestige</span>
+                    </div>
+                    <div
+                        class="currency-display"
+                        style="font-size: 1.3em; color: #ff6b6b"
+                    >
+                        🔥 <span id="ascension-points">0</span>
+                        <span data-lang="currencyAscension">Ascension</span>
+                    </div>
+                    <div
+                        class="currency-display"
+                        style="font-size: 1.2em; color: #a78bfa"
+                    >
+                        ✨ <span id="transcendence-points">0</span>
+                        <span data-lang="currencyTranscendence"
+                            >Transcendence</span
+                        >
+                    </div>
+
+                    <button class="click-button" id="clickBtn">
+                        <span data-lang="clickButton">CLICK!</span><br /><span
+                            style="font-size: 0.6em"
+                            >+<span id="click-value">1</span></span
+                        >
+                    </button>
+
+                    <div class="tab-buttons" style="margin-top: 30px">
+                        <button
+                            class="tab-button active"
+                            data-tab="upgrades"
+                            onclick="switchTab(event, 'upgrades')"
+                            data-lang="tabUpgrades"
+                        >
+                            Upgrades
+                        </button>
+                        <button
+                            class="tab-button"
+                            data-tab="generators"
+                            onclick="switchTab(event, 'generators')"
+                            data-lang="tabGenerators"
+                        >
+                            Generators
+                        </button>
+                        <button
+                            class="tab-button"
+                            data-tab="prestige"
+                            onclick="switchTab(event, 'prestige')"
+                            data-lang="tabPrestige"
+                        >
+                            Prestige
+                        </button>
+                        <button
+                            class="tab-button"
+                            data-tab="ascension"
+                            onclick="switchTab(event, 'ascension')"
+                            data-lang="tabAscension"
+                        >
+                            Ascension
+                        </button>
+                        <button
+                            class="tab-button"
+                            data-tab="transcendence"
+                            onclick="switchTab(event, 'transcendence')"
+                            data-lang="tabTranscendence"
+                        >
+                            Transcendence
+                        </button>
+                        <button
+                            class="tab-button"
+                            data-tab="lore"
+                            onclick="switchTab(event, 'lore')"
+                            data-lang="tabLore"
+                        >
+                            Lore
+                        </button>
+                    </div>
+
+                    <div id="upgrades" class="tab-content active">
+                        <h3 data-lang="upgradesTitle">⚡ Click Upgrades</h3>
+                        <div class="upgrade-section" id="click-upgrades"></div>
+                    </div>
+                    <div id="generators" class="tab-content">
+                        <h3 data-lang="generatorsTitle">🏭 Auto Generators</h3>
+                        <div
+                            class="upgrade-section"
+                            id="generator-upgrades"
+                        ></div>
+                    </div>
+                    <div id="prestige" class="tab-content">
+                        <h3 data-lang="prestigeTitle">⭐ Prestige Shop</h3>
+                        <p style="margin: 20px 0" data-lang="prestigeDesc">
+                            Prestige resets essence and basic upgrades but
+                            grants powerful bonuses!
+                        </p>
+                        <button
+                            class="prestige-button"
+                            onclick="doPrestige()"
+                            id="prestige-btn"
+                        >
+                            <span data-lang="prestigeButton">Prestige for</span>
+                            <span id="prestige-gain">0</span>
+                            <span data-lang="points">Points</span>
+                        </button>
+                        <div
+                            class="upgrade-section"
+                            id="prestige-upgrades"
+                        ></div>
+                    </div>
+                    <div id="ascension" class="tab-content">
+                        <h3 data-lang="ascensionTitle">🔥 Ascension Powers</h3>
+                        <p style="margin: 20px 0" data-lang="ascensionDesc">
+                            Ascension resets prestige but unlocks divine powers!
+                        </p>
+                        <button
+                            class="prestige-button"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #ff6b6b,
+                                    #feca57
+                                );
+                            "
+                            onclick="doAscension()"
+                            id="ascension-btn"
+                        >
+                            <span data-lang="ascendButton">Ascend for</span>
+                            <span id="ascension-gain">0</span>
+                            <span data-lang="points">Points</span>
+                        </button>
+                        <div
+                            class="upgrade-section"
+                            id="ascension-upgrades"
+                        ></div>
+                    </div>
+                    <div id="transcendence" class="tab-content">
+                        <h3 data-lang="transcendenceTitle">
+                            ✨ Transcendence Realm
+                        </h3>
+                        <p style="margin: 20px 0" data-lang="transcendenceDesc">
+                            Transcend reality itself for ultimate power!
+                        </p>
+                        <button
+                            class="prestige-button"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #a78bfa,
+                                    #c084fc
+                                );
+                            "
+                            onclick="doTranscendence()"
+                            id="transcendence-btn"
+                        >
+                            <span data-lang="transcendButton"
+                                >Transcend for</span
+                            >
+                            <span id="transcendence-gain">0</span>
+                            <span data-lang="points">Points</span>
+                        </button>
+                        <div
+                            class="upgrade-section"
+                            id="transcendence-upgrades"
+                        ></div>
+                    </div>
+                    <div id="lore" class="tab-content">
+                        <h3 data-lang="loreTitle">📜 The Cosmic Forge</h3>
+                        <div class="upgrade-section" id="lore-entries"></div>
+                    </div>
+                </div>
+
+                <div class="panel right-panel">
+                    <h2 data-lang="milestonesTitle">🎯 Milestones</h2>
+                    <div
+                        id="milestones"
+                        class="upgrade-section"
+                        style="max-height: 250px"
+                    ></div>
+                    <h2 style="margin-top: 30px" data-lang="bonusesTitle">
+                        💎 Special Bonuses
+                    </h2>
+                    <div id="bonuses">
+                        <div class="stats-item">
+                            <span data-lang="statTimePlayed">Time Played</span
+                            ><span id="time-played">0s</span>
+                        </div>
+                    </div>
+                    <h2 style="margin-top: 30px" data-lang="optionsTitle">
+                        🎮 Game Options
+                    </h2>
+                    <button
+                        class="tab-button"
+                        id="lang-toggle-btn"
+                        onclick="toggleLanguage()"
+                        style="width: 100%; margin-bottom: 10px"
+                    >
+                        🌐 Português
+                    </button>
+                    <div class="options-grid">
+                        <button
+                            class="tab-button"
+                            onclick="saveGame()"
+                            data-lang="saveButton"
+                        >
+                            💾 Save Game
+                        </button>
+                        <button
+                            class="tab-button"
+                            onclick="loadGame()"
+                            data-lang="loadButton"
+                        >
+                            📂 Load Game
+                        </button>
+                        <button
+                            class="tab-button"
+                            onclick="exportGame()"
+                            data-lang="exportButton"
+                        >
+                            📤 Export Save
+                        </button>
+                        <button
+                            class="tab-button"
+                            onclick="importGame()"
+                            data-lang="importButton"
+                        >
+                            📥 Import Save
+                        </button>
+                    </div>
+                    <button
+                        class="tab-button"
+                        onclick="resetGame()"
+                        style="
+                            width: 100%;
+                            background: rgba(255, 0, 0, 0.3);
+                            margin-top: 10px;
+                        "
+                        data-lang="resetButton"
+                    >
+                        🔄 Hard Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
